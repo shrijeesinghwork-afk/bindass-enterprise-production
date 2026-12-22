@@ -1,0 +1,4 @@
+import Link from "next/link";
+import {createClient} from "@/lib/supabase/server";
+export const dynamic="force-dynamic";
+export default async function BlogPage(){const supabase=await createClient();const {data:posts}=await supabase.from("blog_posts").select("title,slug,excerpt,published_at").eq("is_published",true).order("published_at",{ascending:false});return <main className="admin-shell"><Link href="/">← Website</Link><p className="eyebrow">INSIGHTS / BLOG</p><h1 style={{fontFamily:"Playfair Display"}}>Ideas for digital growth.</h1>{(posts??[]).length===0?<p className="notice">Articles will appear here when published.</p>:(posts??[]).map(p=><article className="card" key={p.slug}><h2>{p.title}</h2><p>{p.excerpt}</p><Link className="btn" href={`/blog/${p.slug}`}>Read article ↗</Link></article>)}</main>}
